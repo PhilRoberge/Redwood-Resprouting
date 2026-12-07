@@ -36,45 +36,6 @@
     return n;
   }
 
-  /* ---------- Tree diagram (after Fig. 2c): bole sprouting from the ground up, branch sprouting from the top down ---------- */
-  var treeSvg = document.getElementById("tree-svg");
-  function drawTree(t) {
-    while (treeSvg.firstChild) treeSvg.removeChild(treeSvg.firstChild);
-    var base = 250, top = 10, H = base - top, cx = 60;
-    var yAt = function (pct) { return base - H * pct / 100; };
-    el("line", { x1: 8, x2: 112, y1: base, y2: base, stroke: "#c9cfc7", "stroke-width": 1.5 }, treeSvg);
-    // bare branches over the upper 75% of the tree
-    for (var p = 28; p <= 96; p += 4) {
-      var y = yAt(p), w = 6 + 34 * (1 - (p - 28) / 72);
-      var sprouting = 100 - p <= t.branch;
-      var col = sprouting ? "#9ccb5c" : "#b9beb6";
-      el("line", { x1: cx, y1: y, x2: cx - w, y2: y + 6, stroke: col, "stroke-width": sprouting ? 2.2 : 1.2 }, treeSvg);
-      el("line", { x1: cx, y1: y, x2: cx + w, y2: y + 6, stroke: col, "stroke-width": sprouting ? 2.2 : 1.2 }, treeSvg);
-      if (sprouting) {
-        el("circle", { cx: cx - w * 0.7, cy: y + 4, r: 2.4, fill: "#c3df8c" }, treeSvg);
-        el("circle", { cx: cx + w * 0.7, cy: y + 4, r: 2.4, fill: "#c3df8c" }, treeSvg);
-      }
-    }
-    // trunk, tapering
-    el("path", { d: "M" + (cx - 6) + " " + base + " L" + (cx - 1.2) + " " + top + " L" + (cx + 1.2) + " " + top + " L" + (cx + 6) + " " + base + " Z", fill: "#6b4a35" }, treeSvg);
-    if (t.dead) el("line", { x1: cx, y1: top - 2, x2: cx, y2: yAt(90), stroke: "#2b2b2b", "stroke-width": 3, "stroke-linecap": "round" }, treeSvg);
-    // bole sprouts: short shoots along the trunk
-    for (var q = 2; q <= t.bole; q += 3.2) {
-      var yy = yAt(q), off = 5.6 - 4.4 * q / 100;
-      el("line", { x1: cx - off, y1: yy, x2: cx - off - 7, y2: yy - 5, stroke: "#4a8b5c", "stroke-width": 2, "stroke-linecap": "round" }, treeSvg);
-      el("line", { x1: cx + off, y1: yy, x2: cx + off + 7, y2: yy - 5, stroke: "#4a8b5c", "stroke-width": 2, "stroke-linecap": "round" }, treeSvg);
-    }
-    // extent brackets
-    if (t.bole > 0) {
-      el("line", { x1: 10, x2: 10, y1: base, y2: yAt(t.bole), stroke: "#4a8b5c", "stroke-width": 2 }, treeSvg);
-      var bt = el("text", { x: 14, y: yAt(t.bole / 2), fill: "#4a8b5c", "font-size": 10, "font-weight": 700, "font-family": "Inter, Arial" }, treeSvg); bt.textContent = Math.round(t.bole) + "%";
-    }
-    if (t.branch > 0) {
-      el("line", { x1: 110, x2: 110, y1: top, y2: yAt(100 - t.branch), stroke: "#6f9a2f", "stroke-width": 2 }, treeSvg);
-      var rt = el("text", { x: 106, y: yAt(100 - t.branch / 2), fill: "#6f9a2f", "font-size": 10, "font-weight": 700, "text-anchor": "end", "font-family": "Inter, Arial" }, treeSvg); rt.textContent = Math.round(t.branch) + "%";
-    }
-  }
-
   /* ---------- Explorer ---------- */
   var COLORS = { both: "#84bf7c", bole: "#4a8b5c", branch: "#c3df8c", none: "#b8beb6" };
   var NAMES = { both: "Bole and branch", bole: "Bole only", branch: "Branch only", none: "No resprouting" };
@@ -147,8 +108,7 @@
     document.getElementById("tc-char").textContent = Math.round(t.char) + "%" + (t.avg ? " avg" : "");
     document.getElementById("tc-bole").textContent = Math.round(t.bole) + "%" + (t.avg ? " avg" : "");
     document.getElementById("tc-branch").textContent = Math.round(t.branch) + "%" + (t.avg ? " avg" : "");
-    document.getElementById("tc-top").textContent = t.avg ? t.deadN + " trees (" + Math.round(t.deadN / trees.length * 100) + "%) have a dead top." : (t.dead ? "Dead top: the leader was killed (drawn in black)." : "Live top: the leader survived.");
-    drawTree(t);
+    document.getElementById("tc-top").textContent = t.avg ? t.deadN + " trees (" + Math.round(t.deadN / trees.length * 100) + "%) have a dead top." : (t.dead ? "Dead top: the leader was killed." : "Live top: the leader survived.");
   }
   var avg = null;
 
