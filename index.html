@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -21,6 +21,7 @@
   <div class="wrap nav-inner">
     <a class="wordmark" href="#top" aria-label="Back to top">Redwood <span>Resprouting</span></a>
     <nav aria-label="Sections">
+      <a href="#tree3d">3D tree</a>
       <a href="#fire">The fire</a>
       <a href="#methods">Methods</a>
       <a href="#explore">Explore the trees</a>
@@ -61,6 +62,22 @@
         </ul>
       </div>
       <p class="headline-note">To our knowledge, this is the most extensive epicormic recovery documented in any conifer, in the forests that hold the highest aboveground carbon on Earth.</p>
+    </div>
+  </section>
+
+  <!-- 3D TREE -->
+  <section class="band" id="tree3d">
+    <div class="wrap t3-grid">
+      <div class="t3-text">
+        <p class="eyebrow">In 3D</p>
+        <h2>Walk around a resprouting redwood</h2>
+        <p class="lede">A single redwood in Big Basin five years after the CZU fire, rebuilt from drone video as a 3D Gaussian splat and cut out of the surrounding forest. New green shoots cover its trunk from the ground up and fill its crown.</p>
+        <p class="t3-hint"><span class="hide-touch">Drag to turn, scroll to zoom.</span><span class="show-touch">Swipe sideways to turn the tree.</span></p>
+        <p class="fine">3D capture: P. Roberge, reconstructed with Luma AI. About 31,500 splats.</p>
+      </div>
+      <div class="t3-stage" id="t3-stage" aria-label="Interactive 3D model of a resprouting coast redwood" role="img">
+        <div class="t3-loading" id="t3-loading"><span></span>Loading the 3D tree</div>
+      </div>
     </div>
   </section>
 
@@ -356,5 +373,7 @@
 
 <script src="assets/js/site-config.js?v=1"></script>
 <script src="assets/js/main.js?v=2"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","@mkkellogg/gaussian-splats-3d":"https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js"}}</script>
+<script type="module" src="assets/js/tree3d.js?v=2"></script>
 </body>
 </html>

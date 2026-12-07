@@ -7,6 +7,7 @@ Live page: https://philroberge.github.io/Redwood-Resprouting/
 ## What's on the page
 
 - **Headline result.** 201 of 208 redwoods surveyed after the 2020 CZU Lightning Complex fire resprouted (97%), including all 81 trees with no green crown left.
+- **3D tree.** A resprouting redwood cut out of a Luma AI Gaussian splat capture (`assets/3d/redwood.splat`), shown with GaussianSplats3D and three.js. Drag to turn.
 - **Fire context.** Area burned in California by decade, and CZU burn severity (MTBS).
 - **Tree explorer.** Each surveyed tree plotted by crown remaining, diameter, height or char height against bole or branch sprouting. Point at a tree to see a drawing of where it resprouted.
 - **Results, comparison with Douglas-fir, and understory change.**
@@ -25,6 +26,8 @@ data/redwood_trees_208.csv    the same measurements as CSV (no coordinates)
 slides/                       talk PDF
 embed/squarespace-embed.html  snippet for philroberge.com
 scripts/build_site_assets.py  regenerates images and data from the talk folder
+scripts/splat/                cuts the redwood out of the Luma splat (.ply) and writes redwood.splat
+assets/js/tree3d.js           3D viewer
 ```
 
 ## Hosting and Squarespace

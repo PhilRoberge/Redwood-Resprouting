@@ -362,3 +362,17 @@ sup a { color: var(--amber); }
   .rv-on .rv, .rv-on .decades .dec i, .rv-on .vs .vs-track i { opacity: 1; transform: none; }
   #plot circle { transition: none; }
 }
+
+/* 3D tree */
+.t3-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+.t3-stage { position: relative; height: min(78vh, 720px); min-height: 460px; border-radius: var(--radius); overflow: hidden; background: radial-gradient(ellipse at 50% 70%, #2a5638 0%, #1b3a27 70%); cursor: grab; touch-action: pan-y; }
+.t3-stage:active { cursor: grabbing; }
+.t3-stage canvas { display: block; width: 100% !important; height: 100% !important; }
+.t3-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; pointer-events: none; transition: opacity 0.5s; }
+.t3-loading span { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.15); border-top-color: var(--lime); animation: t3spin 0.9s linear infinite; }
+.t3-loading.done { opacity: 0; }
+@keyframes t3spin { to { transform: rotate(360deg); } }
+.t3-hint { font-weight: 600; color: var(--lime); }
+.show-touch { display: none; }
+@media (hover: none) { .show-touch { display: inline; } .hide-touch { display: none; } }
+@media (max-width: 960px) { .t3-grid { grid-template-columns: 1fr; gap: 24px; } .t3-stage { height: 70vh; min-height: 420px; } }
