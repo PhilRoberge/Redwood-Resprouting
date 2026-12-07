@@ -28,9 +28,12 @@ function start() {
     sceneRevealMode: GS.SceneRevealMode.Gradual,
     logLevel: GS.LogLevel.None,
   });
-  viewer.addSplatScene("assets/3d/redwood.splat?v=2", {
+  // GitHub Pages gzips the file, which confuses the library's own download progress check,
+  // so fetch it here (the browser decompresses it) and hand the viewer a local blob URL.
+  fetch("assets/3d/redwood.splat?v=2").then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+  .then((buf) => viewer.addSplatScene(URL.createObjectURL(new Blob([buf])), {
     format: GS.SceneFormat.Splat, showLoadingUI: false, progressiveLoad: false, splatAlphaRemovalThreshold: 5,
-  }).then(() => {
+  })).then(() => {
     loading.classList.add("done");
     const c = viewer.controls;
     if (c) {
@@ -46,7 +49,7 @@ function start() {
     // let vertical swipes scroll the page on phones; sideways swipes still turn the tree
     renderer.domElement.style.touchAction = "pan-y";
     viewer.start();
-  }).catch(() => { loading.innerHTML = "The 3D tree could not be loaded in this browser."; });
+  }).catch((err) => { console.error("3D tree:", err); loading.innerHTML = "The 3D tree could not be loaded in this browser."; });
 
   new ResizeObserver(() => {
     const W = stage.clientWidth, H = stage.clientHeight;

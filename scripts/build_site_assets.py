@@ -34,7 +34,7 @@ sizes["burned"] = webp(PDFIMG / "s11_x87.jpeg", "burned-roadside.webp", 1400)
 for i, n in [(93, "tree-branch"), (94, "tree-mixed"), (95, "tree-bole")]:
     sizes[n] = webp(PDFIMG / f"s12_x{i}.png", n + ".webp", 400, 90, flat=False)
 sizes["fig1"] = webp(FIG / "Fig1.png", "fig1-study-area.webp", 2400)
-for n, w in [("Fig2c", 1100), ("Fig4ab", 2000), ("Fig4d", 1600), ("Fig5a", 1300), ("Fig5bc", 1800), ("Fig3", 1600)]:
+for n, w in [("Fig4ab", 2000), ("Fig4d", 1600), ("Fig5a", 1300), ("Fig5bc", 1800), ("Fig3", 1600)]:
     sizes[n] = webp(FIG / f"{n}.png", n.lower() + ".webp", w)
 print(json.dumps(sizes))
 
